@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-import twilio from "twilio";
+import { handleSendEmailRequest } from "./lib/email.js";
 
 dotenv.config();
 
@@ -10,51 +10,8 @@ app.use(express.json());
 app.use(cors());
 app.use(express.static("./", { extensions: ["html"] })); // serves index.html and routes without .html extension
 
-// Initialize Twilio client optionally
-let twilioClient = null;
-if (process.env.TWILIO_SID && process.env.TWILIO_TOKEN) {
-  try {
-    twilioClient = twilio(process.env.TWILIO_SID, process.env.TWILIO_TOKEN);
-  } catch (e) {
-    console.warn("Twilio initialization skipped:", e.message);
-  }
-}
-
-// Twilio WhatsApp Feedback Route
-app.post("/api/send-whatsapp", async (req, res) => {
-  const { name, roll, feedback, page } = req.body || {};
-
-  console.log("📨 Feedback received:", { page, roll, feedback: feedback?.substring(0, 60) });
-
-  if (!feedback) {
-    return res.status(400).json({ ok: false, error: "Feedback message is required" });
-  }
-
-  // Ensure Twilio credentials are configured
-  if (!process.env.TWILIO_SID || !process.env.TWILIO_TOKEN || !process.env.MY_NUMBER) {
-    console.warn("Twilio credentials not configured on server");
-    return res.status(500).json({ ok: false, error: "Twilio credentials not configured" });
-  }
-
-  try {
-    const client = twilioClient || twilio(process.env.TWILIO_SID, process.env.TWILIO_TOKEN);
-    let toNum = process.env.MY_NUMBER.trim();
-    if (!toNum.startsWith("+")) {
-      toNum = toNum.startsWith("91") && toNum.length === 12 ? `+${toNum}` : `+91${toNum}`;
-    }
-
-    await client.messages.create({
-      from: "whatsapp:+14155238886",
-      to: `whatsapp:${toNum}`,
-      body: `📩 *New Feedback Received*\n💬 *Message:* ${feedback}\n📄 *Page:* ${page || "Unknown"}\n👤 *Roll:* ${roll || "N/A"}`
-    });
-    console.log("✅ Sent to Twilio WhatsApp!");
-    return res.json({ ok: true, method: "twilio" });
-  } catch (err) {
-    console.error("Twilio delivery failed:", err.message);
-    return res.status(500).json({ ok: false, error: err.message || "Failed to send via Twilio" });
-  }
-});
+// Email Feedback Route (SMTP / Gmail App Password via Nodemailer)
+app.post("/api/send-email", handleSendEmailRequest);
 
 
 // AI Chatbot Route

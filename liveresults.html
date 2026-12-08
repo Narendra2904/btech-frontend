@@ -187,18 +187,12 @@
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-KGR8KD33');</script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      window.trackEvent = function(name, params) {
-        try {
-          window.dataLayer.push(Object.assign({ event: name }, params || {}));
-          if (typeof gtag === "function") gtag("event", name, params || {});
-        } catch(e){}
-      };
-    </script>
     <!-- End Google Tag Manager -->
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script src="vercel-insights.js"></script>
+    <script src="feedback.js" defer></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
     <!-- Google Tag Manager (noscript) -->
@@ -932,73 +926,7 @@ function toggleMobileMenu() {
     }
 }
 
-/* ---------- FEEDBACK SYSTEM (Twilio WhatsApp Only) ---------- */
-async function sendFeedback() {
-  const msgInput = document.getElementById("feedbackMessage");
-  const btn = document.getElementById("feedbackBtn");
-  const status = document.getElementById("feedbackStatus");
-  const rollElement = document.getElementById("resRoll") || document.getElementById("c_Roll");
-
-  const feedback = msgInput?.value.trim();
-  const roll = (rollElement && rollElement.innerText !== "---" && rollElement.innerText.trim()) 
-                ? rollElement.innerText.trim() 
-                : "Student Visitor"; 
-  const pageTitle = document.title.split("|")[0].trim() || "Live Results"; 
-
-  if (!feedback) {
-    alert("Please enter a feedback message!");
-    msgInput?.focus();
-    return;
-  }
-
-  const origBtnText = btn ? btn.innerHTML : "SEND";
-  if (btn) {
-    btn.innerText = "SENDING...";
-    btn.disabled = true;
-  }
-  if (status) {
-    status.classList.add("hidden");
-  }
-
-  try {
-    const res = await fetch("/api/send-whatsapp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ feedback, page: pageTitle, roll, name: "Anonymous" })
-    });
-
-    const data = await res.json().catch(() => ({}));
-
-    if (res.ok && data.ok) {
-      if (status) {
-        status.innerText = "✅ Feedback Sent";
-        status.classList.remove("hidden", "text-red-500", "text-yellow-500");
-        status.classList.add("text-green-500");
-      }
-      if (msgInput) msgInput.value = "";
-      if (typeof window.trackEvent === "function") {
-        window.trackEvent("feedback_sent", { page: pageTitle, method: "twilio" });
-      }
-    } else {
-      throw new Error(data.error || "Failed to send feedback");
-    }
-  } catch (err) {
-    console.error("Feedback dispatch error:", err);
-    if (status) {
-      status.innerText = "❌ Failed to send";
-      status.classList.remove("hidden", "text-green-500", "text-yellow-500");
-      status.classList.add("text-red-500");
-    }
-  } finally {
-    if (btn) {
-      btn.innerHTML = origBtnText;
-      btn.disabled = false;
-    }
-    setTimeout(() => {
-      if (status) status.classList.add("hidden");
-    }, 4000);
-  }
-}
+// Feedback handler moved to feedback.js (/api/send-email)
     
 
 

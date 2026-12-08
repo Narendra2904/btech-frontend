@@ -19,18 +19,12 @@
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-KGR8KD33');</script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    window.trackEvent = function(name, params) {
-      try {
-        window.dataLayer.push(Object.assign({ event: name }, params || {}));
-        if (typeof gtag === "function") gtag("event", name, params || {});
-      } catch(e){}
-    };
-  </script>
   <!-- End Google Tag Manager -->
+  <!-- Vercel Web Analytics & Speed Insights -->
+  <script src="vercel-insights.js"></script>
+  <script src="feedback.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 
 <body class="min-h-screen flex flex-col bg-black text-white">
