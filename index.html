@@ -15,24 +15,26 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ai-bot.css">
+    <script src="theme.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9649158905754864"
      crossorigin="anonymous"></script>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WWBG5GD2Q"></script>
-<script>
     <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TJJ22GGG');</script>
-
-</script>
-
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGR8KD33"></script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KGR8KD33');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script src="vercel-insights.js"></script>
+    <script src="feedback.js" defer></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
     <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJJ22GGG"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGR8KD33"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -60,9 +62,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hidden md:flex flex-1 justify-center">
      <div class="flex items-center space-x-4 lg:space-x-6 font-bold text-[10px] uppercase tracking-widest text-zinc-500">
                 <a href="/" class="nav-link hover:text-yellow-accent border-b-2 border-yellow-accent pb-1">Home</a>
-                <a href="/result" class="nav-link hover:text-yellow-accent ">All Results</a>
+                <a href="/result" class="nav-link hover:text-yellow-accent">All Results</a>
                 <a href="/liveresults" class="nav-link hover:text-yellow-accent">Live Results</a>
-                <a href="/classresults" class="nav-link hover:text-yellow-accent">Class Results</a>
+                <a href="/classresult" class="nav-link hover:text-yellow-accent">Class Results</a>
                 
                 <a href="/backlog" class="nav-link hover:text-yellow-accent">Backlog Report</a>
                 <a href="/creditChecker" class="nav-link hover:text-yellow-accent">Credit Checker</a>
@@ -71,40 +73,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
     </div>
 
-    <!-- MOBILE: Server badge LEFT of hamburger -->
-    <div class="flex items-center md:hidden gap-3">
-
+    <!-- MOBILE: Server badge, Theme toggle & hamburger -->
+    <div class="flex items-center md:hidden gap-2">
       <!-- Server Active Indicator -->
-      <div class="flex items-center gap-2 text-[10px] font-black text-green-500 bg-zinc-900/50 px-3 py-1 rounded-full border border-zinc-800/50 shrink-0">
+      <div class="flex items-center gap-1.5 text-[9px] font-black text-green-500 bg-zinc-900/50 px-2.5 py-1 rounded-full border border-zinc-800/50 shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+        ACTIVE
+      </div>
+
+      <!-- Mobile Theme Toggle -->
+      <button onclick="toggleTheme()" class="theme-toggle-btn p-1.5 rounded-lg text-xs" title="Toggle Theme" aria-label="Toggle Theme">
+        <i class="fas fa-sun text-yellow-400"></i>
+      </button>
+
+      <!-- Hamburger Menu -->
+      <button onclick="toggleMobileMenu()" class="text-yellow-accent text-xl p-1.5 focus:outline-none hover:bg-zinc-900 rounded-lg transition-colors">
+        <i id="menuIcon" class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- DESKTOP Server Badge & Theme Toggle -->
+    <div class="hidden lg:flex items-center gap-3">
+      <div class="flex items-center gap-2 text-micro font-bold text-zinc-500 bg-zinc-900/50 px-3 py-1.5 rounded-full border border-zinc-800/50">
         <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
         SERVER: ACTIVE
       </div>
-
-      <!-- Hamburger Menu -->
-      <button onclick="toggleMobileMenu()" class="text-yellow-accent text-2xl p-2 focus:outline-none hover:bg-zinc-900 rounded-lg transition-colors">
-        <i id="menuIcon" class="fas fa-bars"></i>
+      <button onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+        <i class="fas fa-sun text-yellow-400"></i>
+        <span class="theme-label hidden sm:inline text-[9px] font-bold">LIGHT</span>
       </button>
-
-    </div>
-
-    <!-- DESKTOP Server Badge (unchanged) -->
-    <div class="hidden lg:flex items-center gap-2 text-micro font-bold text-zinc-500 bg-zinc-900/50 px-3 py-1.5 rounded-full border border-zinc-800/50">
-      <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-      SERVER: ACTIVE
     </div>
 
   </div>
 
   <!-- MOBILE MENU DROPDOWN -->
-  <div id="mobileMenu" class="md:hidden hidden bg-black border-t border-zinc-800 absolute top-16 left-0 w-full z-50 px-6 py-8 space-y-6 shadow-2xl animate-reveal">
+  <div id="mobileMenu" class="md:hidden hidden bg-black border-t border-zinc-800 absolute top-16 left-0 w-full z-50 px-6 py-6 space-y-4 shadow-2xl animate-reveal">
         <a href="/" class="block text-yellow-accent font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-home mr-3"></i> Home</a>
         <a href="/result" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-search mr-3"></i> All Results</a>
         <a href="/liveresults" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-bolt mr-3"></i> Live Results</a>
-        <a href="/classresults" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-bolt mr-3"></i> Class Results</a>
+        <a href="/classresult" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-users mr-3"></i> Class Results</a>
         <a href="/backlog" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-exclamation-triangle mr-3"></i> Backlog Report</a>
         <a href="/creditChecker" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-award mr-3"></i> Credit Checker</a>
-         <a href="/compare" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-balance-scale mr-3"></i> Compare Results</a>
-        <a href="https://btech-notes.vercel.app" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2"><i class="fas fa-notes-medical mr-3"></i> Notes</a>
+        <a href="/compare" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-balance-scale mr-3"></i> Compare Results</a>
+        <a href="https://btech-notes.vercel.app" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-book-open mr-3"></i> Notes</a>
+        
+        <div class="pt-2 flex justify-between items-center">
+          <span class="text-zinc-500 text-xs font-bold uppercase tracking-widest">Theme</span>
+          <button onclick="toggleTheme()" class="theme-toggle-btn">
+            <i class="fas fa-sun text-yellow-400"></i>
+            <span class="theme-label text-[9px] font-bold">LIGHT</span>
+          </button>
+        </div>
     </div>
 
 </nav>
@@ -280,6 +299,7 @@ Good Day Bro</p>
       </p>
         <div class="mt-6">
     <a href="https://expo.dev/artifacts/eas/jVvPNbB9hRwgeRKS3qhbYe.apk" 
+       onclick="window.trackEvent && window.trackEvent('apk_download', { location: 'footer' });"
        class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-4 py-2 rounded-xl group hover:border-yellow-accent transition-all">
        <div class="w-8 h-8 bg-yellow-accent rounded-lg flex items-center justify-center text-black group-hover:scale-110 transition-transform">
          <i class="fas fa-robot text-sm"></i>
@@ -424,6 +444,7 @@ Good Day Bro</p>
         </div>
 
         <a href="https://expo.dev/artifacts/eas/jVvPNbB9hRwgeRKS3qhbYe.apk" 
+           onclick="window.trackEvent && window.trackEvent('apk_download', { location: 'banner' });"
            class="bg-yellow-accent hover:bg-yellow-400 text-black font-black px-4 py-2 rounded-lg text-[9px] uppercase tracking-widest transition-all active:scale-95 shadow-lg flex items-center gap-2">
             Get <i class="fas fa-download text-[8px]"></i>
         </a>
@@ -432,87 +453,6 @@ Good Day Bro</p>
 </footer>
 <script src="script.js" defer></script>
 <script>
-  // 📱 APP DOWNLOAD LOGIC (Popup + Sticky Bar)
-  
-  // Use addEventListener to prevent conflicts with other scripts
-  window.addEventListener('load', function() {
-      console.log("Page loaded, triggering popup in 1 second..."); // Debug message
-      setTimeout(showAppPopup, 1000);
-  });
-
-  // --- 1. MODAL POPUP FUNCTIONS ---
-  function showAppPopup() {
-    // Prevent duplicate popups
-    if (document.getElementById("appPopup")) return;
-
-    console.log("Creating Popup..."); // Debug message
-
-    const popup = document.createElement("div");
-    popup.id = "appPopup";
-    // Added 'flex' and fixed z-index to ensure visibility
-    popup.className = "fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] flex items-center justify-center p-4";
-
-    const apkLink = "https://expo.dev/artifacts/eas/jVvPNbB9hRwgeRKS3qhbYe.apk";
-
-    popup.innerHTML = `
-      <div class="bg-white text-black w-full max-w-[340px] p-6 rounded-2xl shadow-2xl relative border border-yellow-500/30">
-        
-        <button onclick="closeAppPopup()" 
-                class="absolute top-3 right-3 text-gray-400 hover:text-red-500 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
-        <div class="flex justify-center mb-4">
-          <div class="bg-yellow-100 p-3 rounded-full">
-             <i class="fab fa-android text-3xl text-yellow-600"></i>
-          </div>
-        </div>
-
-        <h2 class="text-center font-black text-xl uppercase tracking-wider mb-2 text-gray-900">
-          Download the App
-        </h2>
-        
-        <p class="text-center text-sm font-medium text-gray-600 mb-6 leading-relaxed">
-          Get the official <span class="text-yellow-600 font-bold">Android App</span> for a faster experience! 🚀
-        </p>
-
-        <div class="flex flex-col gap-3">
-          <a href="${apkLink}" 
-             target="_blank"
-             class="block w-full bg-yellow-600 hover:bg-yellow-500 text-white font-black py-3 rounded-xl text-center text-sm uppercase tracking-widest shadow-lg shadow-yellow-500/30 active:scale-95 transition-all flex items-center justify-center gap-2">
-             <i class="fas fa-download"></i> Download APK
-          </a>
-          
-          <button onclick="closeAppPopup()" 
-                  class="block w-full text-gray-400 hover:text-gray-600 font-bold text-xs uppercase tracking-widest py-2">
-            Maybe Later
-          </button>
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(popup);
-  }
-
-  function closeAppPopup() {
-    const popup = document.getElementById("appPopup");
-    if (popup) {
-      popup.remove();
-      showStickyNotification();
-    }
-  }
-
-  // --- 2. STICKY NOTIFICATION FUNCTIONS ---
-  function showStickyNotification() {
-    const notification = document.getElementById("app-download-notification");
-    if (notification) {
-      // Force display flex to override 'display: none'
-      notification.style.display = "flex"; 
-    }
-  }
-
   // Define this globally so the HTML onclick can find it
   window.closeAppNotification = function() {
     const notification = document.getElementById("app-download-notification");
@@ -521,7 +461,7 @@ Good Day Bro</p>
     }
   }
 
-  // --- 3. MOBILE MENU LOGIC ---
+  // --- MOBILE MENU LOGIC ---
   function toggleMobileMenu() {
     const menu = document.getElementById("mobileMenu");
     const icon = document.querySelector('nav button i'); 

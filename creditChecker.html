@@ -14,8 +14,26 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ai-bot.css">
+    <script src="theme.js"></script>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGR8KD33"></script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KGR8KD33');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script src="vercel-insights.js"></script>
+    <script src="feedback.js" defer></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGR8KD33"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <div id="spotlight"></div>
     <div id="burst-container"></div>
@@ -48,36 +66,54 @@
             </div>
         </div>
 
-        <div class="flex items-center md:hidden gap-3">
-
+        <div class="flex items-center md:hidden gap-2">
       <!-- Server Active Indicator -->
-      <div class="flex items-center gap-2 text-[10px] font-black text-green-500 bg-zinc-900/50 px-3 py-1 rounded-full border border-zinc-800/50 shrink-0">
+      <div class="flex items-center gap-1.5 text-[9px] font-black text-green-500 bg-zinc-900/50 px-2.5 py-1 rounded-full border border-zinc-800/50 shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+        ACTIVE
+      </div>
+
+      <!-- Mobile Theme Toggle -->
+      <button onclick="toggleTheme()" class="theme-toggle-btn p-1.5 rounded-lg text-xs" title="Toggle Theme" aria-label="Toggle Theme">
+        <i class="fas fa-sun text-yellow-400"></i>
+      </button>
+
+      <!-- Hamburger Menu -->
+      <button onclick="toggleMobileMenu()" class="text-yellow-accent text-xl p-1.5 focus:outline-none hover:bg-zinc-900 rounded-lg transition-colors">
+        <i id="menuIcon" class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- DESKTOP Server Badge & Theme Toggle -->
+    <div class="hidden lg:flex items-center gap-3">
+      <div class="flex items-center gap-2 text-micro font-bold text-zinc-500 bg-zinc-900/50 px-3 py-1.5 rounded-full border border-zinc-800/50">
         <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
         SERVER: ACTIVE
       </div>
-
-      <!-- Hamburger Menu -->
-      <button onclick="toggleMobileMenu()" class="text-yellow-accent text-2xl p-2 focus:outline-none hover:bg-zinc-900 rounded-lg transition-colors">
-        <i id="menuIcon" class="fas fa-bars"></i>
+      <button onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+        <i class="fas fa-sun text-yellow-400"></i>
+        <span class="theme-label hidden sm:inline text-[9px] font-bold">LIGHT</span>
       </button>
-
+    </div>
     </div>
 
-        <div class="hidden lg:flex items-center gap-2 text-micro font-bold text-zinc-500 bg-zinc-900/50 px-3 py-1.5 rounded-full border border-zinc-800/50">
-            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-            SERVER: ACTIVE
-        </div>
-    </div>
-
-    <div id="mobileMenu" class="md:hidden hidden bg-black border-t border-zinc-800 absolute top-16 left-0 w-full z-50 px-6 py-8 space-y-6 shadow-2xl animate-reveal">
-        <a href="/" class="block text-yellow-accent font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-home mr-3"></i> Home</a>
+    <div id="mobileMenu" class="md:hidden hidden bg-black border-t border-zinc-800 absolute top-16 left-0 w-full z-50 px-6 py-6 space-y-4 shadow-2xl animate-reveal">
+        <a href="/" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-home mr-3"></i> Home</a>
         <a href="/result" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-search mr-3"></i> All Results</a>
         <a href="/liveresults" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-bolt mr-3"></i> Live Results</a>
-        <a href="/classresult" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-bolt mr-3"></i> Class Results</a>
+        <a href="/classresult" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-users mr-3"></i> Class Results</a>
         <a href="/backlog" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-exclamation-triangle mr-3"></i> Backlog Report</a>
-        <a href="/creditChecker" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-award mr-3"></i> Credit Checker</a>
+        <a href="/creditChecker" class="block text-yellow-accent font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-award mr-3"></i> Credit Checker</a>
          <a href="/compare" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-balance-scale mr-3"></i> Compare Results</a>
-        <a href="https://btech-notes.vercel.app" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2"><i class="fas fa-notes-medical mr-3"></i> Notes</a>
+        <a href="https://btech-notes.vercel.app" class="block text-zinc-400 font-black text-xs uppercase tracking-[0.2em] py-2 border-b border-zinc-900"><i class="fas fa-book-open mr-3"></i> Notes</a>
+
+        <div class="pt-2 flex justify-between items-center">
+          <span class="text-zinc-500 text-xs font-bold uppercase tracking-widest">Theme</span>
+          <button onclick="toggleTheme()" class="theme-toggle-btn">
+            <i class="fas fa-sun text-yellow-400"></i>
+            <span class="theme-label text-[9px] font-bold">LIGHT</span>
+          </button>
+        </div>
     </div>
 </nav>
 
@@ -204,6 +240,7 @@
       </p>
         <div class="mt-6">
     <a href="https://expo.dev/artifacts/eas/hUXNz5RPAG1R9Wc8K8geDb.apk" 
+       onclick="window.trackEvent && window.trackEvent('apk_download', { location: 'footer' });"
        class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-4 py-2 rounded-xl group hover:border-yellow-accent transition-all">
        <div class="w-8 h-8 bg-yellow-accent rounded-lg flex items-center justify-center text-black group-hover:scale-110 transition-transform">
          <i class="fas fa-robot text-sm"></i>
@@ -348,6 +385,7 @@
         </div>
 
         <a href="https://expo.dev/artifacts/eas/hUXNz5RPAG1R9Wc8K8geDb.apk" 
+           onclick="window.trackEvent && window.trackEvent('apk_download', { location: 'banner' });"
            class="bg-yellow-accent hover:bg-yellow-400 text-black font-black px-4 py-2 rounded-lg text-[9px] uppercase tracking-widest transition-all active:scale-95 shadow-lg flex items-center gap-2">
             Get <i class="fas fa-download text-[8px]"></i>
         </a>

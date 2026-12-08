@@ -234,6 +234,12 @@ async function searchResult() {
         return;
     }
 
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("search_result", {
+            college_code: htno.length >= 4 ? htno.substring(2, 4) : "UNKNOWN"
+        });
+    }
+
     loading.classList.remove("hidden");
 
     try {
@@ -690,6 +696,9 @@ function addOverallCGPA() {
 }
 
 function handlePrint() {
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("print_memo", { type: "student_result" });
+    }
     const originalTitle = document.title;
     const rollNo = document.getElementById("resRoll").innerText.trim();
     if (rollNo && rollNo !== "---") {
@@ -991,6 +1000,12 @@ async function fetchCredits() {
         error.classList.remove("hidden");
         return;
     }
+
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("credit_check", {
+            college_code: ht.length >= 4 ? ht.substring(2, 4) : "UNKNOWN"
+        });
+    }
     
     try {
         // Fetch data from the JNTUH Backend
@@ -1044,6 +1059,9 @@ function handleCreditPrint() {
     }
 
     // Trigger the print dialog
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("print_memo", { type: "credit_report" });
+    }
     window.print();
 
     // Restore original title after the dialog closes
@@ -1074,6 +1092,10 @@ async function compareResults() {
     const statusText = document.getElementById("compareStatusText");
     
     if (!ht1 || !ht2) return alert("Please enter both Hall Ticket numbers");
+
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("compare_students");
+    }
 
     area.classList.add("hidden");
     loader.classList.remove("hidden");
@@ -1160,6 +1182,9 @@ function renderCompareColumn(columnId, data) {
 }
 
 function handleComparePrint() {
+    if (typeof window.trackEvent === "function") {
+        window.trackEvent("print_memo", { type: "comparison_report" });
+    }
     const originalTitle = document.title;
     const h1 = document.getElementById("ht1").value.trim().toUpperCase();
     const h2 = document.getElementById("ht2").value.trim().toUpperCase();
@@ -1204,77 +1229,16 @@ document.getElementById("hallTicketInput")?.addEventListener("keydown", (e) => {
        
 
 
-/* ---------- FEEDBACK LOGIC (Includes Page Title) ---------- */
-async function sendFeedback() {
-  const nameInput = document.getElementById("feedbackName");
-  const msgInput = document.getElementById("feedbackMessage");
-  const btn = document.getElementById("feedbackBtn");
-  const status = document.getElementById("feedbackStatus");
-  const rollElement = document.getElementById("resRoll");
+// Feedback handler moved to feedback.js (/api/send-email)
 
-  // 1. Get Values
-  const name = nameInput?.value.trim() || "Anonymous";
-  const feedback = msgInput?.value.trim();
-  const roll = (rollElement && rollElement.innerText !== "---") 
-                ? rollElement.innerText 
-                : "General Visitor"; 
-  
-  // 2. GET CURRENT PAGE TITLE (Extracts just the main part)
-  const pageTitle = document.title.split("|")[0].trim(); 
-
-  if (!feedback) {
-    alert("Please enter a message!");
-    return;
-  }
-
-  // UI Updates
-  const originalBtnText = btn.innerText;
-  btn.innerText = "SENDING...";
-  btn.disabled = true;
-  status.classList.add("hidden"); 
-
-  try {
-    // 3. Send 'page' variable to Backend
-    // Note: If testing locally, keep http://localhost:3000. If on Vercel, use /api/send-whatsapp
-    const response = await fetch("/api/send-whatsapp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        feedback, 
-        page: pageTitle // <--- Sending the page title here
-      })
-    });
-
-    const result = await response.json();
-
-    if (response.ok && result.ok) {
-       status.innerText = "✅ Feedback Sent";
-       status.classList.remove("hidden", "text-red-500");
-       status.classList.add("text-green-500");
-       msgInput.value = ""; 
-    } else {
-       throw new Error(result.error || "Failed to send");
+// Interactive UI Spotlight (Safe null check)
+document.addEventListener("mousemove", e => {
+    const s = document.getElementById("spotlight");
+    if (s && s.style) {
+        s.style.setProperty("--x", e.clientX + "px");
+        s.style.setProperty("--y", e.clientY + "px");
     }
-
-  } catch (err) {
-    console.error("Feedback Error:", err);
-    status.innerText = "❌ Failed to send";
-    status.classList.remove("hidden", "text-green-500");
-    status.classList.add("text-red-500");
-  } finally {
-    setTimeout(() => {
-      btn.innerText = originalBtnText;
-      btn.disabled = false;
-      status.classList.add("hidden");
-    }, 3000);
-  }
-}
-        // Interactive UI
-        document.addEventListener("mousemove", e => {
-            const s = document.getElementById("spotlight");
-            s.style.setProperty("--x", e.clientX + "px");
-            s.style.setProperty("--y", e.clientY + "px");
-        });
+});
 
 
         async function fetchBacklogReport() {
@@ -1284,6 +1248,11 @@ async function sendFeedback() {
             const error = document.getElementById("errorMsg");
 
             if (!ht) return;
+            if (typeof window.trackEvent === "function") {
+                window.trackEvent("backlog_report", {
+                    college_code: ht.length >= 4 ? ht.substring(2, 4) : "UNKNOWN"
+                });
+            }
             error.classList.add("hidden"); area.classList.add("hidden"); loader.classList.remove("hidden");
 
             try {
