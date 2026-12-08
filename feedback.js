@@ -53,6 +53,7 @@
           status.classList.remove("hidden", "text-red-500", "text-yellow-500");
           status.classList.add("text-green-500");
         }
+        if (nameInput) nameInput.value = "";
         if (msgInput) msgInput.value = "";
         if (typeof window.trackEvent === "function") {
           window.trackEvent("feedback_sent", { page: pageTitle, method: "email" });
