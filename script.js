@@ -102,15 +102,23 @@ document.addEventListener("mousemove", e => {
 });
 
 /* ---------- Greeting ---------- */
-window.onload = () => {
+function updateTimeGreeting() {
     const g = document.getElementById("timeGreeting");
+    if (!g) return;
     const h = new Date().getHours();
     g.innerText =
-        h < 12 ? "— Good Morning  Bro—" :
-        h < 17 ? "— Good Afternoon Bro—" :
-                 "— Good Evening Bro—";
+        h < 12 ? "— Good Morning Bro —" :
+        h < 17 ? "— Good Afternoon Bro —" :
+                 "— Good Evening Bro —";
     g.classList.remove("opacity-0");
-};
+    g.style.opacity = "1";
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateTimeGreeting);
+} else {
+    updateTimeGreeting();
+}
 
 /* ---------- Helpers ---------- */
 function countUp(id, end) {
@@ -1216,15 +1224,7 @@ document.getElementById("hallTicketInput")?.addEventListener("keydown", (e) => {
     }
 });
 
-      window.onload = () => {
-    const g = document.getElementById("timeGreeting");
-    const h = new Date().getHours();
-    g.innerText =
-        h < 12 ? "— Good Morning  Bro—" :
-        h < 17 ? "— Good Afternoon Bro—" :
-                 "— Good Evening Bro—";
-    g.classList.remove("opacity-0");
-};
+// Greeting handled by updateTimeGreeting() on DOMContentLoaded
 
        
 

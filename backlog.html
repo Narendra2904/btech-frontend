@@ -405,12 +405,37 @@ body {
     <!-- FEEDBACK -->
     <div>
       <div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800/60">
-        <h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-4 text-zinc-500">
-          Feedback
-        </h4>
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-black text-[10px] uppercase tracking-[0.3em] text-zinc-500">
+            Feedback
+          </h4>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-yellow-accent">
+            * Email Required
+          </span>
+        </div>
+        <input
+          id="feedbackName"
+          type="text"
+          placeholder="Your Name (optional)"
+          class="w-full bg-black border border-zinc-800 rounded-lg
+                 px-4 py-2.5 text-xs mb-2.5
+                 focus:border-yellow-accent outline-none"
+        />
+        <input
+          id="feedbackEmail"
+          type="email"
+          required
+          aria-required="true"
+          placeholder="Your Email (Required) *"
+          class="w-full bg-black border border-zinc-800 rounded-lg
+                 px-4 py-2.5 text-xs mb-2.5
+                 focus:border-yellow-accent outline-none"
+        />
         <input
         id="feedbackMessage"
           type="text"
+          required
+          aria-required="true"
           placeholder="Any issues?"
           class="w-full bg-black border border-zinc-800 rounded-lg
                  px-4 py-2.5 text-xs mb-3
