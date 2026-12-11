@@ -262,8 +262,14 @@ body {
             z-index: 999;
         }
 
-        .yellow-accent { color: var(--accent); }
+        .yellow-accent,
+        .text-yellow-accent,
+        .hover\:text-yellow-accent:hover,
+        .group:hover .group-hover\:text-yellow-accent { color: var(--accent); }
         .bg-yellow-accent { background-color: var(--accent); }
+        .border-yellow-accent,
+        .hover\:border-yellow-accent:hover,
+        .focus\:border-yellow-accent:focus { border-color: var(--accent); }
         
         .heading-tight { letter-spacing: -0.025em; line-height: 1.2; }
         .text-micro { font-size: 0.65rem; letter-spacing: 0.08em; }
